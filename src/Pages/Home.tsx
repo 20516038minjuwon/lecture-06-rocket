@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styled from "styled-components";
     /*
         1. typescript 이므로 받아오는 데이터에 대한 타입입력
    */
@@ -11,10 +12,27 @@ type Rocket={
     country:string,
     flickr_image: string[],
 }
+
+/************스타일링***************/
+
+const Header=styled.div`
+    padding: 40px 24px;
+    background-color: #4f46e5;
+    color: white;
+    text-align: center;
+`;
+const HeaderTitle=styled.h1`
+    margin: 0;
+    font-size: 40px;
+    font-weight: bold;
+`;
+const Wrapper=styled.div`
+    padding: 32px 24px;
+`;
 function Home (){
     /*
         2. state를 무엇을 잡아서 해야하는가 ?
-        -> loading, list로 잡음
+        -> loading, rockets로 잡음
     */
     const[loading,setLoading]=useState(true);
     const[rockets,setRockets]=useState<Rocket[]>([]);
@@ -37,13 +55,16 @@ function Home (){
                 setLoading(false);
             })
     },[])
+    /*
+      4. 화면 출력 코드 작성
+   */
     return<>
-        <div>
-            <h1>🚀 SpaceX Rocket Archive</h1>
-        </div>
-        <div>
+        <Header>
+            <HeaderTitle>🚀 SpaceX Rocket Archive</HeaderTitle>
+        </Header>
+        <Wrapper>
             {loading? <div>Loading...</div> : (<div>로켓정보</div>)}
-        </div>
+        </Wrapper>
     </>
 }
 
