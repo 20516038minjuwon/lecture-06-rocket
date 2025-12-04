@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import styled from "styled-components";
+import RocketCard from "../Components/RocketCard.tsx";
     /*
         1. typescript 이므로 받아오는 데이터에 대한 타입입력
    */
-type Rocket={
+export type Rocket={
     id: string,
     name: string,
     description: string,
@@ -29,6 +30,13 @@ const HeaderTitle=styled.h1`
 const Wrapper=styled.div`
     padding: 32px 24px;
 `;
+const FlexList=styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-sizing: border-box;
+`;
+
 function Home (){
     /*
         2. state를 무엇을 잡아서 해야하는가 ?
@@ -63,7 +71,11 @@ function Home (){
             <HeaderTitle>🚀 SpaceX Rocket Archive</HeaderTitle>
         </Header>
         <Wrapper>
-            {loading? <div>Loading...</div> : (<div>로켓정보</div>)}
+            {loading? <div>Loading...</div> : (<FlexList>
+                {rockets.map((rocket,index)=>{
+                    return <RocketCard key={index} data ={rocket}/>
+                })}
+            </FlexList>)}
         </Wrapper>
     </>
 }
