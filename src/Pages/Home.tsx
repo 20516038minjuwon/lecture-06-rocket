@@ -11,7 +11,7 @@ export type Rocket={
     active: boolean,
     cost_per_launch:number,
     country:string,
-    flickr_image: string[],
+    flickr_images: string[],
 }
 
 /************스타일링***************/
